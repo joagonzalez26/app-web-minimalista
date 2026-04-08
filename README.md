@@ -21,6 +21,6 @@ Desarrollada con HTML, CSS y JavaScript puro.
 - CSS3
 - JavaScript
 
-## Se codificó con Whisk <img width="512" height="512" alt="WhiskApp-512" src="https://github.com/user-attachments/assets/51f810e0-f471-4933-ba84-6ab45bafdac0" />
+## Se codificó con Whisk
 
 ![IMG_8482](https://github.com/user-attachments/assets/0b375417-9ba6-4a00-9ff3-7317e3e42dd9)
