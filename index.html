@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notas Minimal</title>
+  <style>
+    :root{
+      --bg: #f5f5f7;
+      --card: rgba(255,255,255,0.75);
+      --line: rgba(0,0,0,0.06);
+      --text: #111111;
+      --muted: #6e6e73;
+      --accent: #007aff;
+      --accent-soft: rgba(0,122,255,0.12);
+      --shadow: 0 20px 50px rgba(0,0,0,0.10);
+      --radius-xl: 30px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+    }
+
+    *{
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body{
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, #ffffff 0%, #f5f5f7 35%, #ececf1 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .phone{
+      width: 390px;
+      max-width: 100%;
+      height: 844px;
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.7);
+      border-radius: 42px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .screen{
+      height: 100%;
+      padding: 18px 18px 110px;
+      overflow-y: auto;
+    }
+
+    .notch{
+      width: 130px;
+      height: 34px;
+      background: #111;
+      border-radius: 0 0 18px 18px;
+      margin: 0 auto 14px;
+    }
+
+    .status{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      padding: 0 6px;
+    }
+
+    .hero{
+      background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(248,248,250,0.65));
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+      margin-bottom: 16px;
+    }
+
+    .eyebrow{
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+      letter-spacing: 0.2px;
+    }
+
+    .hero h1{
+      font-size: 34px;
+      line-height: 1.05;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -1px;
+    }
+
+    .hero p{
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .search-wrap{
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .search{
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+
+    .search input{
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .search input::placeholder{
+      color: #9b9ba1;
+    }
+
+    .mini-btn{
+      width: 48px;
+      height: 48px;
+      border: none;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--line);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+      font-size: 18px;
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .mini-btn:hover{
+      transform: scale(1.03);
+    }
+
+    .section-head{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .section-head h2{
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+
+    .count{
+      font-size: 13px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.7);
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .notes{
+      display: grid;
+      gap: 12px;
+    }
+
+    .note{
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.85);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .note:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.08);
+    }
+
+    .note-top{
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .note-title{
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.2px;
+    }
+
+    .note-actions{
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn{
+      border: none;
+      background: rgba(255,255,255,0.75);
+      min-width: 70px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .icon-btn:hover{
+      transform: scale(1.03);
+      background: #fff;
+    }
+
+    .note-body{
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .note-footer{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tag{
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .date{
+      font-size: 12px;
+      color: #9b9ba1;
+    }
+
+    .empty{
+      text-align: center;
+      color: var(--muted);
+      padding: 30px 14px;
+      background: rgba(255,255,255,0.6);
+      border: 1px dashed rgba(0,0,0,0.08);
+      border-radius: 24px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .fab{
+      position: absolute;
+      right: 22px;
+      bottom: 28px;
+      width: 62px;
+      height: 62px;
+      border: none;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #0a84ff, #007aff);
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+      box-shadow: 0 16px 30px rgba(0,122,255,0.35);
+      transition: transform 0.18s ease;
+    }
+
+    .fab:hover{
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .modal{
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.22);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal.active{
+      display: flex;
+    }
+
+    .sheet{
+      width: 100%;
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 30px;
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.14);
+      animation: rise 0.24s ease;
+    }
+
+    @keyframes rise{
+      from{ transform: translateY(20px); opacity: 0; }
+      to{ transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet h3{
+      font-size: 22px;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .field{
+      margin-bottom: 12px;
+    }
+
+    .field label{
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .field input,
+    .field textarea{
+      width: 100%;
+      border: 1px solid rgba(0,0,0,0.08);
+      outline: none;
+      background: rgba(255,255,255,0.95);
+      border-radius: 18px;
+      padding: 14px 15px;
+      font-size: 15px;
+      resize: none;
+      font-family: inherit;
+    }
+
+    .field textarea{
+      min-height: 130px;
+    }
+
+    .sheet-actions{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn{
+      border: none;
+      border-radius: 18px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary{
+      background: #efeff4;
+      color: var(--text);
+    }
+
+    .btn-primary{
+      background: var(--text);
+      color: white;
+    }
+
+    .pinned{
+      outline: 2px solid rgba(0,122,255,0.14);
+      background: linear-gradient(180deg, rgba(245,249,255,0.95), rgba(255,255,255,0.78));
+    }
+
+    @media (max-width: 480px){
+      body{ padding: 0; }
+      .phone{
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+      }
+      .notch{
+        margin-top: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="screen">
+      <div class="notch"></div>
+
+      <div class="status">
+        <span id="timeText">9:41</span>
+        <span>Notas</span>
+      </div>
+
+      <section class="hero">
+        <div class="eyebrow" id="todayText">Hoy</div>
+        <h1>Mis notas</h1>
+        <p>Subir obviamente este proyecto a GitHub</p>
+      </section>
+
+      <div class="search-wrap">
+        <div class="search">
+          <input id="searchInput" type="text" placeholder="Buscar nota..." />
+        </div>
+        <button class="mini-btn" id="clearSearchBtn" title="Limpiar">×</button>
+      </div>
+
+      <div class="section-head">
+        <h2>Tus ideas</h2>
+        <div class="count" id="noteCount">0 notas</div>
+      </div>
+
+      <div class="notes" id="notesContainer"></div>
+    </div>
+
+    <button class="fab" id="openModalBtn">+</button>
+
+    <div class="modal" id="modal">
+      <div class="sheet">
+        <h3>Nueva nota</h3>
+
+        <div class="field">
+          <label for="titleInput">Título</label>
+          <input id="titleInput" type="text" placeholder="Ej: Idea para proyecto" />
+        </div>
+
+        <div class="field">
+          <label for="contentInput">Contenido</label>
+          <textarea id="contentInput" placeholder="Escribí algo acá..."></textarea>
+        </div>
+
+        <div class="sheet-actions">
+          <button class="btn btn-secondary" id="closeModalBtn">Cancelar</button>
+          <button class="btn btn-primary" id="saveNoteBtn">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const notesContainer = document.getElementById("notesContainer");
+    const noteCount = document.getElementById("noteCount");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const modal = document.getElementById("modal");
+    const openModalBtn = document.getElementById("openModalBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const saveNoteBtn = document.getElementById("saveNoteBtn");
+    const titleInput = document.getElementById("titleInput");
+    const contentInput = document.getElementById("contentInput");
+    const timeText = document.getElementById("timeText");
+    const todayText = document.getElementById("todayText");
+
+    const STORAGE_KEY = "minimal_notes_ios";
+
+    function formatNow() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      timeText.textContent = `${hh}:${mm}`;
+
+      const options = { weekday: "long", day: "numeric", month: "long" };
+      let text = now.toLocaleDateString("es-AR", options);
+      todayText.textContent = text.charAt(0).toUpperCase() + text.slice(1);
+    }
+
+    function getNotes() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) return JSON.parse(saved);
+
+      const starter = [
+        {
+          id: crypto.randomUUID(),
+          title: "Idea de app",
+          content: "Comenzar el desarrollo de la estructura",
+          date: new Date().toLocaleDateString("es-AR"),
+          pinned: true
+        },
+        {
+          id: crypto.randomUUID(),
+          title: "Para GitHub",
+          content: "Subirlo una vez terminado",
+          date: new Date().toLocaleDateString("es-AR"),
+          pinned: false
+        },
+        {
+          id: crypto.randomUUID(),
+          title: "Objetivo",
+          content: "Practicar interfaces modernas y después pasarlo a un proyecto más grande.",
+          date: new Date().toLocaleDateString("es-AR"),
+          pinned: false
+        }
+      ];
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(starter));
+      return starter;
+    }
+
+    function saveNotes(notes) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+    }
+
+    function renderNotes() {
+      const notes = getNotes();
+      const term = searchInput.value.trim().toLowerCase();
+
+      const filtered = notes
+        .filter(note =>
+          note.title.toLowerCase().includes(term) ||
+          note.content.toLowerCase().includes(term)
+        )
+        .sort((a, b) => Number(b.pinned) - Number(a.pinned));
+
+      noteCount.textContent = `${filtered.length} ${filtered.length === 1 ? "nota" : "notas"}`;
+
+      if (!filtered.length) {
+        notesContainer.innerHTML = `
+          <div class="empty">
+            No encontré notas con ese texto.<br>
+            Probá con otra búsqueda o creá una nueva.
+          </div>
+        `;
+        return;
+      }
+
+      notesContainer.innerHTML = filtered.map(note => `
+        <article class="note ${note.pinned ? "pinned" : ""}">
+          <div class="note-top">
+            <div>
+              <div class="note-title">${escapeHtml(note.title)}</div>
+            </div>
+            <div class="note-actions">
+              <button class="icon-btn" onclick="togglePin('${note.id}')" title="Fijar">${note.pinned ? "Soltar" : "Fijar"}</button>
+              <button class="icon-btn" onclick="deleteNote('${note.id}')" title="Eliminar">Borrar</button>
+            </div>
+          </div>
+          <div class="note-body">${escapeHtml(note.content)}</div>
+          <div class="note-footer">
+            <span class="tag">${note.pinned ? "Importante" : "Nota rápida"}</span>
+            <span class="date">${note.date}</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addNote() {
+      const title = titleInput.value.trim();
+      const content = contentInput.value.trim();
+
+      if (!title || !content) {
+        alert("Completá el título y el contenido.");
+        return;
+      }
+
+      const notes = getNotes();
+      notes.unshift({
+        id: crypto.randomUUID(),
+        title,
+        content,
+        date: new Date().toLocaleDateString("es-AR"),
+        pinned: false
+      });
+
+      saveNotes(notes);
+      titleInput.value = "";
+      contentInput.value = "";
+      closeModal();
+      renderNotes();
+    }
+
+    function deleteNote(id) {
+      const notes = getNotes().filter(note => note.id !== id);
+      saveNotes(notes);
+      renderNotes();
+    }
+
+    function togglePin(id) {
+      const notes = getNotes().map(note =>
+        note.id === id ? { ...note, pinned: !note.pinned } : note
+      );
+      saveNotes(notes);
+      renderNotes();
+    }
+
+    function openModal() {
+      modal.classList.add("active");
+      titleInput.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("active");
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    openModalBtn.addEventListener("click", openModal);
+    closeModalBtn.addEventListener("click", closeModal);
+    saveNoteBtn.addEventListener("click", addNote);
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    searchInput.addEventListener("input", renderNotes);
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      renderNotes();
+    });
+
+    formatNow();
+    setInterval(formatNow, 1000);
+    renderNotes();
+
+    window.deleteNote = deleteNote;
+    window.togglePin = togglePin;
+  </script>
+</body>
+</html>
